@@ -427,6 +427,10 @@ DEMO_IDEUS_PATH = ROOT / 'assets' / 'web' / 'demo.html'
 app.add_static_file(local_file=DEMO_IDEUS_PATH, url_path='/demo')
 FARMOGRAFICA_PATH = ROOT / 'assets' / 'web' / 'farmografica.html'
 app.add_static_file(local_file=FARMOGRAFICA_PATH, url_path='/farmografica')
+HIGHLANDPARK_PATH = ROOT / 'assets' / 'web' / 'highlandpark.html'
+app.add_static_file(local_file=HIGHLANDPARK_PATH, url_path='/highlandpark')
+HIGHLANDPARK_DEMO_PATH = ROOT / 'assets' / 'web' / 'highlandpark-demo.html'
+app.add_static_file(local_file=HIGHLANDPARK_DEMO_PATH, url_path='/highlandpark-demo')
 
 PLATFORM_USER = os.getenv('PLATFORM_USER', 'IDEAS')
 PLATFORM_PASSWORD = os.getenv('PLATFORM_PASSWORD', '2026')

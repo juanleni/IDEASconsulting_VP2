@@ -9,6 +9,21 @@ Formato sugerido de uso
 - Pendientes
 
 ==================================================
+2026-12-16
+Modulo / area
+Web publica (presentaciones a clientes)
+
+Que se cambio
+- Pagina nueva /highlandpark: presentacion comercial para Highland Park Country Club, con noindex (solo se llega con el link).
+- Pagina nueva /highlandpark-demo: demo interactivo con datos de ejemplo, que se abre desde la presentacion o por su propio link.
+
+Impacto funcional
+- No modifica la plataforma ni las otras presentaciones: solo agrega dos archivos en assets/web/ y sus rutas en app.py.
+
+Pendientes
+- Requiere Manual Deploy en Render (servicio ideas-consulting-v2) para verse en el dominio.
+
+==================================================
 2026-08-28 (critico)
 Modulo / area
 Login de /plataforma
