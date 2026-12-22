@@ -15,6 +15,7 @@ Web publica (presentacion general, /presentacion)
 
 Que se cambio
 - Pantalla nueva "Personal tecnico" (temporario o permanente) y acceso destacado en la portada.
+- Selector de idioma con banderas (espanol, portugues, ingles). Links directos: /presentacion?lang=pt y /presentacion?lang=en.
 
 Impacto funcional
 - Solo cambia assets/web/presentacion-general.html; el link es el mismo.

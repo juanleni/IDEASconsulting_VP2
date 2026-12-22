@@ -480,6 +480,34 @@
     .nav-short{ display:inline; }
     .topnav-links{ flex:1; flex-wrap:nowrap; justify-content:space-between; }
   }
+
+  /* ---------- selector de idioma ---------- */
+  .topnav-links{ margin-left:auto; }
+  .lang{ position:relative; flex:none; }
+  .lang button{
+    font-family:inherit; font-size:12.5px; font-weight:600; color:var(--text);
+    display:flex; align-items:center; gap:8px; cursor:pointer;
+  }
+  .lang .flag{ width:24px; height:16px; border-radius:3px; display:block; flex:none; }
+  .lang-btn{ background:var(--panel); border:1px solid var(--border-strong); border-radius:9px; padding:8px 10px; }
+  .lang-btn:hover{ border-color:var(--accent); }
+  .lang-btn i{ font-style:normal; font-size:10px; color:var(--text-dim); }
+  .lang button:focus-visible{ outline:2px solid var(--accent-2); outline-offset:2px; }
+  .lang-menu{
+    position:absolute; right:0; top:calc(100% + 8px); min-width:158px;
+    background:var(--panel-2); border:1px solid var(--border-strong); border-radius:12px;
+    padding:6px; box-shadow:0 16px 34px -12px rgba(0,0,0,0.7);
+  }
+  .lang-menu button{ width:100%; background:transparent; border:0; border-radius:8px; padding:11px 10px; font-size:13.5px; }
+  .lang-menu button:hover{ background:rgba(255,255,255,0.07); }
+  .lang-menu button.active{ background:rgba(20,184,166,0.22); }
+  @media (max-width:560px){
+    .topnav{ gap:6px; padding-left:8px; padding-right:12px; }
+    .topnav-brand{ display:none; }
+    .topnav-links button{ padding:6px 3px; }
+    .lang-btn{ padding:7px 7px; gap:5px; }
+    .lang-btn b{ display:none; }
+  }
 </style>
 
 <div class="topnav">
@@ -490,6 +518,14 @@
     <button data-goto="2">Plataforma</button>
     <button data-goto="3">Clientes</button>
     <button data-goto="4">Equipo</button>
+  </div>
+  <div class="lang" id="lang" translate="no">
+    <button type="button" class="lang-btn" id="langBtn" aria-expanded="false" aria-controls="langMenu" aria-label="Idioma / Language"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#74acdf" d="M0 0h24v16H0z"/><path fill="#fff" d="M0 5.33h24v5.34H0z"/><circle cx="12" cy="8" r="1.7" fill="#f6b40e"/></svg><b>ES</b><i>&#9662;</i></button>
+    <div class="lang-menu" id="langMenu" hidden>
+      <button type="button" data-lang="es" lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#74acdf" d="M0 0h24v16H0z"/><path fill="#fff" d="M0 5.33h24v5.34H0z"/><circle cx="12" cy="8" r="1.7" fill="#f6b40e"/></svg>Español</button>
+      <button type="button" data-lang="pt" lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009c3b" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="M12 1.8 21.6 8 12 14.2 2.4 8z"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8 7.2c2.300-.4 4.700.3 6.300 1.900" fill="none" stroke="#fff" stroke-width=".7"/></svg>Português</button>
+      <button type="button" data-lang="en" lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="3.2"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.2"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5.2"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg>English</button>
+    </div>
   </div>
 </div>
 <nav class="dotnav" aria-label="Navegación de slides">
@@ -733,6 +769,387 @@
 
 </main>
 
+<script>
+  /* Idiomas: el texto en español de la página es la clave. Al cambiar un texto, actualizar también acá. */
+  (function(){
+    var T = {
+ "Presentación IDEAS Consulting": [
+  "Apresentação IDEAS Consulting",
+  "IDEAS Consulting Presentation"
+ ],
+ "Nosotros": [
+  "Sobre nós",
+  "About"
+ ],
+ "Personal técnico": [
+  "Pessoal técnico",
+  "Technical staff"
+ ],
+ "Personal": [
+  "Técnicos",
+  "Staff"
+ ],
+ "Plataforma": [
+  "Plataforma",
+  "Platform"
+ ],
+ "Clientes": [
+  "Clientes",
+  "Clients"
+ ],
+ "Equipo": [
+  "Equipe",
+  "Team"
+ ],
+ "Navegación de slides": [
+  "Navegação de slides",
+  "Slide navigation"
+ ],
+ "Slide anterior": [
+  "Slide anterior",
+  "Previous slide"
+ ],
+ "Slide siguiente": [
+  "Próximo slide",
+  "Next slide"
+ ],
+ "Ir a slide 1": [
+  "Ir para o slide 1",
+  "Go to slide 1"
+ ],
+ "Ir a slide 2": [
+  "Ir para o slide 2",
+  "Go to slide 2"
+ ],
+ "Ir a slide 3": [
+  "Ir para o slide 3",
+  "Go to slide 3"
+ ],
+ "Ir a slide 4": [
+  "Ir para o slide 4",
+  "Go to slide 4"
+ ],
+ "Ir a slide 5": [
+  "Ir para o slide 5",
+  "Go to slide 5"
+ ],
+ "Consultora QHSE": [
+  "Consultoria QHSE",
+  "QHSE Consulting"
+ ],
+ "Gestión, procesos y resultados reales": [
+  "Gestão, processos e resultados reais",
+  "Management, processes and real results"
+ ],
+ "Sistemas de gestión que funcionan en el día a día de la planta": [
+  "Sistemas de gestão que funcionam no dia a dia da fábrica",
+  "Management systems that work in day-to-day plant operations"
+ ],
+ "Nuestro equipo tiene más de 20 años de trayectoria en la industria automotriz y manufacturera, trabajando en la gestión de procesos y en sistemas de Calidad, Medio Ambiente y Salud Ocupacional. Diseñamos, implementamos y mejoramos sistemas de gestión — solos o integrados — para que sean una herramienta que impulse la eficiencia y los resultados de la operación.": [
+  "Nossa equipe tem mais de 20 anos de trajetória na indústria automotiva e de manufatura, atuando em gestão de processos e em sistemas de Qualidade, Meio Ambiente e Saúde Ocupacional. Projetamos, implementamos e melhoramos sistemas de gestão, individuais ou integrados, para que sejam uma ferramenta que impulsione a eficiência e os resultados da operação.",
+  "Our team has more than 20 years of experience in the automotive and manufacturing industries, working in process management and in Quality, Environmental and Occupational Health systems. We design, implement and improve management systems, standalone or integrated, so they become a tool that drives efficiency and operating results."
+ ],
+ "Sistemas de gestión": [
+  "Sistemas de gestão",
+  "Management systems"
+ ],
+ "ISO 9001 · IATF 16949 · ISO 14001 · ISO 45001 · ISO 27001, integrados en una sola estrategia.": [
+  "ISO 9001 · IATF 16949 · ISO 14001 · ISO 45001 · ISO 27001, integradas em uma única estratégia.",
+  "ISO 9001 · IATF 16949 · ISO 14001 · ISO 45001 · ISO 27001, integrated into a single strategy."
+ ],
+ "Auditorías y diagnóstico": [
+  "Auditorias e diagnóstico",
+  "Audits and assessment"
+ ],
+ "Auditorías internas, de proceso y VDA 6.3, diagnósticos de gestión y acompañamiento en auditorías externas.": [
+  "Auditorias internas, de processo e VDA 6.3, diagnósticos de gestão e acompanhamento em auditorias externas.",
+  "Internal, process and VDA 6.3 audits, management assessments and support during external audits."
+ ],
+ "Mejora de procesos": [
+  "Melhoria de processos",
+  "Process improvement"
+ ],
+ "Análisis de procesos, KPIs, reducción de costos y estandarización de la operación.": [
+  "Análise de processos, KPIs, redução de custos e padronização da operação.",
+  "Process analysis, KPIs, cost reduction and standardization of operations."
+ ],
+ "Capacitación": [
+  "Treinamento",
+  "Training"
+ ],
+ "Formación de auditores internos, herramientas de calidad (8D, Ishikawa, 5 Porqués) y gestión ambiental y de SSO.": [
+  "Formação de auditores internos, ferramentas da qualidade (8D, Ishikawa, 5 Porquês) e gestão ambiental e de SSO.",
+  "Internal auditor training, quality tools (8D, Ishikawa, 5 Whys) and environmental and OHS management."
+ ],
+ "Personal técnico, temporario o permanente": [
+  "Equipe técnica, temporária ou permanente",
+  "Technical staff, temporary or permanent"
+ ],
+ "Técnicos con experiencia automotriz y disponibilidad inmediata para tareas operativas, analíticas y de oficina técnica.": [
+  "Técnicos com experiência automotiva e disponibilidade imediata para tarefas operacionais, analíticas e de escritório técnico.",
+  "Technicians with automotive experience, immediately available for operational, analytical and technical office tasks."
+ ],
+ "Ver servicio →": [
+  "Ver serviço →",
+  "View service →"
+ ],
+ "Servicio de personal técnico": [
+  "Serviço de equipe técnica",
+  "Technical staffing service"
+ ],
+ "Técnicos con experiencia automotriz, listos para sumarse a tu equipo": [
+  "Técnicos com experiência automotiva, prontos para se integrar à sua equipe",
+  "Technicians with automotive experience, ready to join your team"
+ ],
+ "Además de la consultoría, prestamos servicios de trabajos técnicos con personal formado en la industria, en forma temporaria o permanente, según lo que necesite tu operación.": [
+  "Além da consultoria, prestamos serviços técnicos com profissionais formados na indústria, de forma temporária ou permanente, conforme a necessidade da sua operação.",
+  "Beyond consulting, we provide technical services with industry-trained staff, on a temporary or permanent basis, according to what your operation needs."
+ ],
+ "Tareas operativas": [
+  "Tarefas operacionais",
+  "Operational tasks"
+ ],
+ "Trabajo técnico en planta: controles, inspecciones, verificaciones y soporte en la línea.": [
+  "Trabalho técnico na fábrica: controles, inspeções, verificações e suporte na linha.",
+  "Technical work on the shop floor: checks, inspections, verifications and line support."
+ ],
+ "Tareas analíticas": [
+  "Tarefas analíticas",
+  "Analytical tasks"
+ ],
+ "Relevamiento y análisis de datos, seguimiento de indicadores, análisis de fallas y reportes.": [
+  "Levantamento e análise de dados, acompanhamento de indicadores, análise de falhas e relatórios.",
+  "Data collection and analysis, KPI tracking, failure analysis and reporting."
+ ],
+ "Oficina técnica": [
+  "Escritório técnico",
+  "Technical office"
+ ],
+ "Tareas administrativas de soporte: documentación técnica, registros y seguimiento de acciones.": [
+  "Tarefas administrativas de suporte: documentação técnica, registros e acompanhamento de ações.",
+  "Administrative support tasks: technical documentation, records and action follow-up."
+ ],
+ "Experiencia en requisitos específicos de cliente": [
+  "Experiência em requisitos específicos de cliente",
+  "Experience with customer-specific requirements"
+ ],
+ "Nuestros técnicos conocen las exigencias de terminales como Volkswagen, Toyota, Ford y Mercedes-Benz.": [
+  "Nossos técnicos conhecem as exigências de montadoras como Volkswagen, Toyota, Ford e Mercedes-Benz.",
+  "Our technicians know the requirements of automakers such as Volkswagen, Toyota, Ford and Mercedes-Benz."
+ ],
+ "Disponibilidad inmediata": [
+  "Disponibilidade imediata",
+  "Immediate availability"
+ ],
+ "Contamos con el personal adecuado para cubrir la necesidad cuando aparece.": [
+  "Contamos com os profissionais adequados para atender à necessidade quando ela surge.",
+  "We have the right people to cover the need when it arises."
+ ],
+ "Curva de aprendizaje muy corta": [
+  "Curva de aprendizado muito curta",
+  "Very short learning curve"
+ ],
+ "Ya conocen la industria y sus exigencias, así que empiezan a rendir en poco tiempo.": [
+  "Já conhecem a indústria e suas exigências, por isso começam a render em pouco tempo.",
+  "They already know the industry and its demands, so they become productive quickly."
+ ],
+ "Temporario o permanente": [
+  "Temporário ou permanente",
+  "Temporary or permanent"
+ ],
+ "Para cubrir un pico de trabajo, un proyecto puntual o un puesto fijo.": [
+  "Para cobrir um pico de trabalho, um projeto pontual ou uma posição fixa.",
+  "To cover a workload peak, a one-off project or a permanent position."
+ ],
+ "Nuestra plataforma digital": [
+  "Nossa plataforma digital",
+  "Our digital platform"
+ ],
+ "IDEUS: el mismo expertise, ahora en una plataforma viva": [
+  "IDEUS: a mesma expertise, agora em uma plataforma viva",
+  "IDEUS: the same expertise, now in a living platform"
+ ],
+ "Evolucionamos nuestra experiencia de consultoría hacia una plataforma de gestión 100% digital. Todo el conocimiento de IDEAS Consulting, disponible como software.": [
+  "Evoluímos nossa experiência de consultoria para uma plataforma de gestão 100% digital. Todo o conhecimento da IDEAS Consulting, disponível como software.",
+  "We have turned our consulting experience into a 100% digital management platform. All of IDEAS Consulting's knowledge, available as software."
+ ],
+ "Portal corporativo white-label": [
+  "Portal corporativo white-label",
+  "White-label corporate portal"
+ ],
+ "Plataforma propia, con el logo y los colores de tu empresa.": [
+  "Plataforma própria, com o logo e as cores da sua empresa.",
+  "Your own platform, with your company's logo and colors."
+ ],
+ "Biblioteca documental ISO / IATF": [
+  "Biblioteca documental ISO / IATF",
+  "ISO / IATF document library"
+ ],
+ "Normas con los documentos y plantillas esperados por cada una.": [
+  "Normas com os documentos e modelos esperados por cada uma.",
+  "Standards with the documents and templates each one expects."
+ ],
+ "Matriz Legal Digital": [
+  "Matriz Legal Digital",
+  "Digital Legal Matrix"
+ ],
+ "Marco legal actualizado automáticamente según industria y ubicación, con seguimiento de cumplimiento.": [
+  "Marco legal atualizado automaticamente conforme setor e localização, com acompanhamento do cumprimento.",
+  "Legal framework updated automatically by industry and location, with compliance tracking."
+ ],
+ "Copiloto IA 24/7 — Smart Assist": [
+  "Copiloto de IA 24/7 — Smart Assist",
+  "24/7 AI copilot — Smart Assist"
+ ],
+ "IA entrenada con el know-how de IDEAS: traduce normativa y facilita el análisis en tiempo real.": [
+  "IA treinada com o know-how da IDEAS: traduz normas e facilita a análise em tempo real.",
+  "AI trained on IDEAS know-how: explains regulations in plain terms and supports real-time analysis."
+ ],
+ "Ver en vivo": [
+  "Ver ao vivo",
+  "See it live"
+ ],
+ "Recorré la demo de IDEUS": [
+  "Conheça a demo do IDEUS",
+  "Explore the IDEUS demo"
+ ],
+ "Un entorno de prueba con datos de ejemplo para ver cómo se vería tu operación dentro de la plataforma.": [
+  "Um ambiente de teste com dados de exemplo para ver como ficaria a sua operação dentro da plataforma. Demo em espanhol.",
+  "A test environment with sample data to see how your operation would look inside the platform. Demo in Spanish."
+ ],
+ "Abrir demo de IDEUS →": [
+  "Abrir demo do IDEUS →",
+  "Open IDEUS demo →"
+ ],
+ "Alianza con Consulayres": [
+  "Aliança com a Consulayres",
+  "Partnership with Consulayres"
+ ],
+ "Empresas que confiaron en nuestro equipo": [
+  "Empresas que confiaram na nossa equipe",
+  "Companies that have trusted our team"
+ ],
+ "Trabajamos asociados a Consulayres, consultora en Higiene, Seguridad y Medio Ambiente con 15 años de trayectoria. Estas son algunas de las empresas que acompañamos.": [
+  "Trabalhamos em associação com a Consulayres, consultoria em Higiene, Segurança e Meio Ambiente com 15 anos de trajetória. Estas são algumas das empresas que acompanhamos.",
+  "We work in partnership with Consulayres, a Health, Safety and Environment consultancy with 15 years of experience. These are some of the companies we have supported."
+ ],
+ "Control de contratistas, permisos de trabajo y procedimientos de seguridad. Auditorías de seguridad en estaciones de servicio.": [
+  "Controle de contratadas, permissões de trabalho e procedimentos de segurança. Auditorias de segurança em postos de combustível.",
+  "Contractor control, work permits and safety procedures. Safety audits at service stations."
+ ],
+ "Asesoramiento SHEQ en sucursales y planta principal: mediciones, estudio de carga de fuego y ergonomía. Responsable SHEQ en proyectos, obras y control de contratistas.": [
+  "Assessoria SHEQ em filiais e planta principal: medições, estudo de carga de incêndio e ergonomia. Responsável SHEQ em projetos, obras e controle de contratadas.",
+  "SHEQ advisory at branches and main plant: measurements, fire load study and ergonomics. SHEQ lead for projects, construction sites and contractor control."
+ ],
+ "Asesoramiento en Higiene y Seguridad, visitas técnicas a obras e industrias e investigación de accidentes. Planes de reducción de siniestralidad y capacitación de personal.": [
+  "Assessoria em Higiene e Segurança, visitas técnicas a obras e indústrias e investigação de acidentes. Planos de redução de sinistralidade e treinamento de pessoal.",
+  "Health and Safety advisory, technical visits to construction and industrial sites, and accident investigation. Accident-rate reduction plans and staff training."
+ ],
+ "Responsable de SHyMA: programas de seguridad, capacitaciones, estudios y mediciones ambientales. Auditorías internas ISO 9001 / OHSAS 18001 y representación ante clientes, ART y entes gubernamentales.": [
+  "Responsável por Segurança, Higiene e Meio Ambiente: programas de segurança, treinamentos, estudos e medições ambientais. Auditorias internas ISO 9001 / OHSAS 18001 e representação perante clientes, seguradoras de riscos do trabalho (ART) e órgãos governamentais.",
+  "HSE lead: safety programs, training, environmental studies and measurements. ISO 9001 / OHSAS 18001 internal audits and representation before clients, occupational risk insurers (ART) and government agencies."
+ ],
+ "Supervisión de Higiene y Seguridad en obras de remodelación de planta, inducción de contratistas y confección de permisos de trabajo y ATS.": [
+  "Supervisão de Higiene e Segurança em obras de reforma da planta, integração de contratadas e elaboração de permissões de trabalho e análises de trabalho seguro.",
+  "Health and Safety supervision during plant renovation works, contractor induction, and preparation of work permits and job safety analyses."
+ ],
+ "Control de contratistas, permisos de trabajo y procedimientos de seguridad.": [
+  "Controle de contratadas, permissões de trabalho e procedimentos de segurança.",
+  "Contractor control, work permits and safety procedures."
+ ],
+ "Representación en Medio Ambiente, gestión y auditorías de control, y presentaciones anuales ante entes gubernamentales.": [
+  "Representação em Meio Ambiente, gestão e auditorias de controle, e apresentações anuais a órgãos governamentais.",
+  "Environmental representation, management and control audits, and annual filings with government agencies."
+ ],
+ "Responsable de Higiene y Seguridad en sucursales: estudios, mediciones, auditorías y plan anual de capacitación.": [
+  "Responsável por Higiene e Segurança em filiais: estudos, medições, auditorias e plano anual de treinamento.",
+  "Health and Safety lead across branches: studies, measurements, audits and annual training plan."
+ ],
+ "Responsable de SSTyMA: acompañamiento en certificación ISO 45001, mediciones y auditorías, análisis de riesgo por puesto de trabajo y plan anual de capacitación.": [
+  "Responsável por SST e Meio Ambiente: acompanhamento na certificação ISO 45001, medições e auditorias, análise de risco por posto de trabalho e plano anual de treinamento.",
+  "OHS and Environment lead: support for ISO 45001 certification, measurements and audits, workstation risk analysis and annual training plan."
+ ],
+ "El equipo": [
+  "A equipe",
+  "The team"
+ ],
+ "Quiénes te acompañan en la gestión": [
+  "Quem acompanha você na gestão",
+  "The people who support your management"
+ ],
+ "Un equipo de profesionales con amplia experiencia en la industria te acompaña en cada etapa del proyecto: rigurosidad técnica, cercanía en el día a día y compromiso real con los resultados. Gente que se adapta rápido, resuelve en el terreno y entiende tanto la operación como la norma.": [
+  "Uma equipe de profissionais com ampla experiência na indústria acompanha você em cada etapa do projeto: rigor técnico, proximidade no dia a dia e compromisso real com os resultados. Gente que se adapta rápido, resolve em campo e entende tanto a operação quanto a norma.",
+  "A team of professionals with extensive industry experience supports you at every stage of the project: technical rigor, day-to-day closeness and real commitment to results. People who adapt quickly, solve problems on site and understand both the operation and the standard."
+ ],
+ "Equipo IDEAS Consulting": [
+  "Equipe IDEAS Consulting",
+  "IDEAS Consulting team"
+ ],
+ "Co-Founder · Licenciada en Medio Ambiente, matriculada": [
+  "Co-Founder · Graduada em Meio Ambiente, com registro profissional",
+  "Co-Founder · Environmental degree, licensed professional"
+ ],
+ "Coordina los Sistemas Integrados de Gestión con mirada ambiental y foco en que la operación fluya. Más de 12 años acompañando a la industria en la implementación y el sostenimiento de sistemas de gestión, con experiencia en Lean Manufacturing y en trámites ante autoridades de aplicación.": [
+  "Coordena os Sistemas Integrados de Gestão com olhar ambiental e foco em que a operação flua. Mais de 12 anos acompanhando a indústria na implementação e manutenção de sistemas de gestão, com experiência em Lean Manufacturing e em processos junto às autoridades competentes.",
+  "Coordinates Integrated Management Systems with an environmental perspective and a focus on keeping operations flowing. More than 12 years supporting industry in implementing and sustaining management systems, with experience in Lean Manufacturing and in procedures before regulatory authorities."
+ ],
+ "Co-Founder · Ingeniería Industrial": [
+  "Co-Founder · Engenharia Industrial",
+  "Co-Founder · Industrial Engineering"
+ ],
+ "Más de 20 años trabajando de cerca con la industria automotriz, en Calidad, Medio Ambiente y Seguridad e Higiene. Auditor certificado en ISO 9001, ISO 14001, ISO 45001, IATF 16949 y VDA 6.3, con experiencia en Lean Manufacturing y mejora continua de procesos.": [
+  "Mais de 20 anos trabalhando de perto com a indústria automotiva, em Qualidade, Meio Ambiente e Segurança e Higiene. Auditor certificado em ISO 9001, ISO 14001, ISO 45001, IATF 16949 e VDA 6.3, com experiência em Lean Manufacturing e melhoria contínua de processos.",
+  "More than 20 years working closely with the automotive industry in Quality, Environment, and Health and Safety. Certified auditor for ISO 9001, ISO 14001, ISO 45001, IATF 16949 and VDA 6.3, with experience in Lean Manufacturing and continuous process improvement."
+ ],
+ "Más de 14 años en la industria automotriz, en Calidad, Medio Ambiente y Seguridad e Higiene. Auditor certificado en ISO 9001, ISO 14001, ISO 45001, IATF 16949 y VDA 6.3, con experiencia en Lean Manufacturing y mejora de procesos.": [
+  "Mais de 14 anos na indústria automotiva, em Qualidade, Meio Ambiente e Segurança e Higiene. Auditor certificado em ISO 9001, ISO 14001, ISO 45001, IATF 16949 e VDA 6.3, com experiência em Lean Manufacturing e melhoria de processos.",
+  "More than 14 years in the automotive industry in Quality, Environment, and Health and Safety. Certified auditor for ISO 9001, ISO 14001, ISO 45001, IATF 16949 and VDA 6.3, with experience in Lean Manufacturing and process improvement."
+ ],
+ "Respaldo técnico y legal": [
+  "Respaldo técnico e legal",
+  "Technical and legal backing"
+ ],
+ "El equipo se completa con profesionales matriculados en Medio Ambiente y Seguridad e Higiene, que le dan a cada sistema de gestión el respaldo técnico y legal que necesita.": [
+  "A equipe se completa com profissionais registrados em Meio Ambiente e Segurança e Higiene, que dão a cada sistema de gestão o respaldo técnico e legal necessário.",
+  "The team is completed by licensed professionals in Environment and in Health and Safety, who give each management system the technical and legal backing it needs."
+ ]
+};
+    var IDX = {pt:0, en:1}, HTML_LANG = {es:'es', pt:'pt-BR', en:'en'};
+    var box = document.getElementById('lang'), btn = document.getElementById('langBtn'), menu = document.getElementById('langMenu');
+    var items = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    var title = document.title;
+    while((n = w.nextNode())){
+      if(box.contains(n) || /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
+      var k = n.nodeValue.replace(/\s+/g,' ').trim();
+      if(T[k]) items.push([n, k]);
+    }
+    var labels = Array.prototype.slice.call(document.querySelectorAll('[aria-label]')).map(function(e){ return [e, e.getAttribute('aria-label')]; });
+    function tr(k, l){ return l === 'es' || !T[k] ? k : T[k][IDX[l]]; }
+    function setLang(l, push){
+      items.forEach(function(i){ i[0].nodeValue = tr(i[1], l); });
+      labels.forEach(function(i){ i[0].setAttribute('aria-label', tr(i[1], l)); });
+      document.title = tr(title, l);
+      document.documentElement.lang = HTML_LANG[l];
+      menu.querySelectorAll('button').forEach(function(b){
+        var on = b.getAttribute('data-lang') === l;
+        b.classList.toggle('active', on);
+        if(on){ btn.replaceChild(b.querySelector('svg').cloneNode(true), btn.querySelector('svg')); }
+      });
+      btn.querySelector('b').textContent = l.toUpperCase();
+      if(push){ try{ history.replaceState(null, '', l === 'es' ? location.pathname : '?lang=' + l); }catch(e){} }
+    }
+    function open(o){ menu.hidden = !o; btn.setAttribute('aria-expanded', String(o)); }
+    btn.addEventListener('click', function(){ open(menu.hidden); });
+    menu.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      setLang(b.getAttribute('data-lang'), true); open(false); btn.focus();
+    });
+    document.addEventListener('click', function(e){ if(!box.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden){ open(false); btn.focus(); } });
+    var q = (/[?&]lang=(es|pt|en)\b/.exec(location.search) || [])[1];
+    setLang(q || 'es', false);
+  })();
+</script>
 <script>
   (function(){
     var deck = document.getElementById('deck');
