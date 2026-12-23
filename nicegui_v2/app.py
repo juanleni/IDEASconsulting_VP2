@@ -431,6 +431,10 @@ HIGHLANDPARK_PATH = ROOT / 'assets' / 'web' / 'highlandpark.html'
 app.add_static_file(local_file=HIGHLANDPARK_PATH, url_path='/highlandpark')
 HIGHLANDPARK_DEMO_PATH = ROOT / 'assets' / 'web' / 'highlandpark-demo.html'
 app.add_static_file(local_file=HIGHLANDPARK_DEMO_PATH, url_path='/highlandpark-demo')
+AUTOPARTES_PATH = ROOT / 'assets' / 'web' / 'autopartes.html'
+app.add_static_file(local_file=AUTOPARTES_PATH, url_path='/autopartes')
+DEMO_AUTOPARTES_PATH = ROOT / 'assets' / 'web' / 'demo-autopartes.html'
+app.add_static_file(local_file=DEMO_AUTOPARTES_PATH, url_path='/demo-autopartes')
 
 PLATFORM_USER = os.getenv('PLATFORM_USER', 'IDEAS')
 PLATFORM_PASSWORD = os.getenv('PLATFORM_PASSWORD', '2026')

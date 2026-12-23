@@ -9,6 +9,21 @@ Formato sugerido de uso
 - Pendientes
 
 ==================================================
+2026-12-23
+Modulo / area
+Web publica (presentaciones a clientes)
+
+Que se cambio
+- Pagina nueva /autopartes: presentacion comercial para autopartistas, sin nombre de cliente, con noindex (solo se llega con el link).
+- Pagina nueva /demo-autopartes: demo de IDEUS adaptada a FELKO, con datos de ejemplo.
+
+Impacto funcional
+- No modifica la plataforma ni las otras presentaciones: agrega dos archivos en assets/web/ y sus rutas en app.py.
+
+Pendientes
+- Requiere Manual Deploy en Render (servicio ideas-consulting-v2) para verse en el dominio.
+
+==================================================
 2026-12-22
 Modulo / area
 Web publica (presentacion general, /presentacion)
